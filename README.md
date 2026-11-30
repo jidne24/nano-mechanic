@@ -4,12 +4,12 @@
 
 [![Android](https://img.shields.io/badge/Android-Native_Kotlin-3DDC84?logo=android)](#)
 [![Firebase](https://img.shields.io/badge/Firebase-AI_Logic-FFCA28?logo=firebase)](#)
-[![Gemini](https://img.shields.io/badge/Gemini-Cloud_%7C_Nano-8E75B2?logo=googlebard)](#)
+[![Gemini](https://img.shields.io/badge/Gemini-Cloud_%7C_Nano-8E75B2?logo=gemini)](#)
 [![Play Integrity](https://img.shields.io/badge/Security-App_Check-1A73E8)](#)
 
 > **The Problem:** Vehicle breakdowns rarely happen in your driveway on a stable 5G connection. They happen on rural highways, in dead zones, and in underground parking garages. Relying purely on cloud-based AI in an emergency leaves stranded drivers with a crashed app and zero actionable advice. 
 > 
-> **The Solution:** Nano Mechanic is a dynamic, hybrid AI architecture. It acts as an enterprise-grade "Master Mechanic" when online, and a zero-latency "First Responder" when offline—guaranteeing a safe exit strategy without a single byte of internet.
+> **The Solution:** Nano Mechanic is a dynamic, hybrid AI architecture. It acts as an enterprise-grade "Master Mechanic" when online, and a zero-latency "First Responder" when offline, guaranteeing a safe exit strategy without a single byte of internet.
 
 ---
 
@@ -41,8 +41,6 @@ Nano Mechanic implements **Network-Aware Dynamic Routing** to navigate the hardw
 
 ## 📱 Visual Showcase
 
-*(Replace the placeholder links below with the actual paths to your screenshots in the repository, e.g., `docs/assets/cloud-report.jpg`)*
-
 ### 1. Organic Minimalist UI
 <img src="docs/assets/minimalist-ui.jpeg" width="250" /> 
 
@@ -56,12 +54,12 @@ Nano Mechanic implements **Network-Aware Dynamic Routing** to navigate the hardw
 ### 3. The Offline "First Responder"
 <img src="docs/assets/offline-first-responder.jpeg" width="250" /> 
 
-*Processed entirely offline on a Samsung S25. Prioritizes safety (Severity: Unknown) while successfully generating a dispatch query for a tow truck.*
+*Processed entirely offline on a Samsung GalaxyS25. Prioritizes safety while successfully generating a dispatch query for a tow truck.*
 
 ### 4. Diagnostic History
 <img src="docs/assets/diagnostic-history.jpeg" width="250" /> 
 
-*All diagnostic reports and captured images are serialized into a local Room database*
+*All diagnostic reports and captured images are serialized into a local Room database.*
 
 ---
 
