@@ -44,31 +44,22 @@ Nano Mechanic implements **Network-Aware Dynamic Routing** to navigate the hardw
 ### 1. Organic Minimalist UI
 <img src="docs/assets/minimalist-ui.jpeg" width="250" /> 
 
-*Edge-to-edge CameraX integration with zero system bar overlap.*
+*Edge-to-edge CameraX integration with zero system bar overlap(Device: Redmi Note 15 4G)*
 
 ### 2. The Cloud "Master Mechanic"
 <img src="docs/assets/cloud-master-mechanic.jpeg" width="250" /> 
 
-*Rich, JSON-enforced diagnostics parsing specific car parts and tooling recommendations.*
+*Rich, JSON-enforced diagnostics parsing specific car parts and tooling recommendations(Device: Redmi Note 15 4G)*
 
 ### 3. The Offline "First Responder"
 <img src="docs/assets/offline-first-responder.jpeg" width="250" /> 
 
-*Processed entirely offline on a Samsung GalaxyS25. Prioritizes safety while successfully generating a dispatch query for a tow truck.*
+*Processed entirely offline on a Samsung Galaxy S25. Prioritizes safety while successfully generating a dispatch query for a tow truck.*
 
 ### 4. Diagnostic History
 <img src="docs/assets/diagnostic-history.jpeg" width="250" /> 
 
-*All diagnostic reports and captured images are serialized into a local Room database.*
-
----
-
-## 🏆 Hackathon Judging Criteria Alignment
-
-*   **Potential Impact:** Provides a guaranteed, life-saving fallback for drivers stranded outside cellular coverage, rather than failing gracefully.
-*   **Design:** A completely immersive, distraction-free UI. Features smooth state transitions, iOS-inspired frosted glass bottom sheets, and native map hand-offs.
-*   **Technological Implementation:** Demonstrates deep mastery of Android architecture by manually managing NPU memory downscaling, 45-second hardware cold boots, and custom Remote Config circuit breakers. 
-*   **Quality of the Idea:** Proves that AI on mobile shouldn't just wrap an API. It intelligently splits responsibilities: leveraging the Cloud for deep reasoning, and Edge Computing for absolute reliability.
+*All diagnostic reports and captured images are serialized into a local Room database.(Device: Redmi Note 15 4G)*
 
 ---
 
