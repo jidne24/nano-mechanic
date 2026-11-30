@@ -11,8 +11,7 @@
 > 
 > **The Solution:** Nano Mechanic is a dynamic, hybrid AI architecture. It acts as an enterprise-grade "Master Mechanic" when online, and a zero-latency "First Responder" when offline, guaranteeing a safe exit strategy without a single byte of internet.
 
-
-
+<br>
 
 ## 🏗️ The Hybrid Architecture
 
@@ -27,8 +26,7 @@ Nano Mechanic implements **Network-Aware Dynamic Routing** to navigate the hardw
 | **Output Fidelity** | High (Exact parts, precise tools) | Conservative (Triage, dispatcher focus) |
 | **Latency** | Network Dependent | ~5-45s (Cold boot NPU processing) |
 
-
-
+<br>
 
 ## ✨ Core Engineering Features
 
@@ -39,8 +37,7 @@ Nano Mechanic implements **Network-Aware Dynamic Routing** to navigate the hardw
 *   **Offline Persistence:** All diagnostic reports and captured images are serialized into a local Room database, ensuring the user's emergency history is preserved even if the app is closed in a dead zone.
 *   **Production-Grade Security:** Endpoints are protected by Firebase App Check using the Google Play Integrity provider. (Note: For hackathon sideloading, backend enforcement is temporarily set to 'Unenforced', and manual token exceptions are gracefully caught).
 
-
-
+<br>
 
 ## 📱 Visual Showcase
 
@@ -64,8 +61,7 @@ Nano Mechanic implements **Network-Aware Dynamic Routing** to navigate the hardw
 
 *All diagnostic reports and captured images are serialized into a local Room database.(Device: Redmi Note 15 4G)*
 
-
-
+<br>
 
 ## 🛠️ Getting Started (For Judges & Reviewers)
 
