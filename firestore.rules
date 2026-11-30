@@ -1,0 +1,118 @@
+rules_version = '2';
+
+// ===============================================================
+// Assumed Data Model
+// ===============================================================
+//
+// Collection: diagnostic_history
+// Document ID: Auto-generated diagnostic identifier
+// Fields:
+//   - userId: string (required, immutable, 1-128 chars) - Owner UID
+//   - timestamp: number (required, immutable, epoch milliseconds) - Diagnosis time
+//   - partName: string (required, 1-200 chars) - Identified component
+//   - severity: string (required) - LOW, MODERATE, CRITICAL, or UNKNOWN
+//   - immediateAction: string (required, 1-2000 chars) - Safety guidance
+//   - canDriveSafely: bool (required) - Initial safety assessment
+//   - toolsNeeded: string (required, 0-1000 chars) - Comma-separated tools
+//   - imagePath: string (required, 1-1024 chars) - Diagnostic image reference
+//   - inferenceMode: string (required, 1-100 chars) - Winning model name
+//   - mapsSearchQuery: string (optional, 0-200 chars) - Local service query
+//
+// Offline timestamps up to 10 years old and 24 hours of clock skew are allowed.
+// Ownership and timestamps cannot change. imagePath is an opaque reference, not
+// an authorization credential or a Cloud Storage access grant.
+// ===============================================================
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    function hasValidAppCheck() {
+      return request.appCheck.token != null;
+    }
+
+    function canAccess() {
+      return isAuthenticated() && hasValidAppCheck();
+    }
+
+    function isOwner(userId) {
+      return canAccess() && userId == request.auth.uid;
+    }
+
+    function isExistingOwner() {
+      return isOwner(resource.data.userId);
+    }
+
+    function isNewOwner() {
+      return isOwner(request.resource.data.userId);
+    }
+
+    function uidNotModified() {
+      return request.resource.data.userId == resource.data.userId;
+    }
+
+    function timestampNotModified() {
+      return request.resource.data.timestamp == resource.data.timestamp;
+    }
+
+    function isValidString(data, field, minLength, maxLength) {
+      return data[field] is string &&
+        data[field].size() >= minLength &&
+        data[field].size() <= maxLength;
+    }
+
+    function hasValidTimestamp(data) {
+      return data.timestamp is number &&
+        data.timestamp >= request.time.toMillis() - 315360000000 &&
+        data.timestamp <= request.time.toMillis() + 86400000;
+    }
+
+    function isValidDiagnostic(data) {
+      return data.keys().hasOnly([
+        'userId',
+        'timestamp',
+        'partName',
+        'severity',
+        'immediateAction',
+        'canDriveSafely',
+        'toolsNeeded',
+        'imagePath',
+        'inferenceMode',
+        'mapsSearchQuery'
+      ]) &&
+        data.keys().hasAll([
+          'userId',
+          'timestamp',
+          'partName',
+          'severity',
+          'immediateAction',
+          'canDriveSafely',
+          'toolsNeeded',
+          'imagePath',
+          'inferenceMode'
+        ]) &&
+        isValidString(data, 'userId', 1, 128) &&
+        hasValidTimestamp(data) &&
+        isValidString(data, 'partName', 1, 200) &&
+        data.severity in ['LOW', 'MODERATE', 'CRITICAL', 'UNKNOWN'] &&
+        isValidString(data, 'immediateAction', 1, 2000) &&
+        data.canDriveSafely is bool &&
+        isValidString(data, 'toolsNeeded', 0, 1000) &&
+        isValidString(data, 'imagePath', 1, 1024) &&
+        isValidString(data, 'inferenceMode', 1, 100) &&
+        (!('mapsSearchQuery' in data) || isValidString(data, 'mapsSearchQuery', 0, 200));
+    }
+
+    match /diagnostic_history/{document} {
+      allow read: if isExistingOwner();
+      allow create: if isNewOwner() && isValidDiagnostic(request.resource.data);
+      allow update: if isExistingOwner() &&
+        uidNotModified() &&
+        timestampNotModified() &&
+        isValidDiagnostic(request.resource.data);
+      allow delete: if isExistingOwner();
+    }
+  }
+}

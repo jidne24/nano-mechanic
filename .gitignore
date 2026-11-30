@@ -1,0 +1,42 @@
+.gradle/
+.kotlin/
+.idea/
+local.properties
+**/build/
+*.iml
+.DS_Store
+
+# Firebase local configuration
+.firebaserc
+.firebase/
+**/google-services.json
+**/google-services-*.json
+.runtimeconfig.json
+firebase-export-metadata.json
+serviceAccount*.json
+service-account*.json
+*.log
+
+# Android signing and credential material
+*.jks
+*.keystore
+*.p12
+*.pfx
+*.pem
+*.key
+keystore.properties
+signing.properties
+secrets.properties
+
+# Local environment files
+.env
+.env.*
+!.env.example
+
+# Generated Android packages
+*.apk
+*.aab
+*.ap_
+
+# Additional OS metadata
+Thumbs.db
